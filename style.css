@@ -97,6 +97,51 @@ h1 {
 .js .said { opacity: calc(1 - var(--night) * 2.4); }
 .js .later { opacity: calc((var(--night) - .55) * 2.4); }
 
+/* Dan še enkrat, od jutra na travniku do sončnega zahoda. */
+.film { --above: var(--grass); --below: var(--grass); position: relative; background: var(--below); }
+.js .film:not(.sunset) { --above: var(--dusk); }
+/* Med zeleno in rožnatim nebom je topel vmesni ton, sicer preliv posivi. */
+.sunset { --below: var(--dusk); --between: rgb(98 44 14 / .62) 6%; }
+.frame {
+  position: relative;
+  height: min(56.25vw, 100vh);
+  height: min(56.25vw, 100svh);
+  overflow: hidden;
+}
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Vsaka slika se odpre iz barve nad njo (travnik iz mraka, brez JS iz jutra) in spodaj preide v tla razdelka. */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--above), var(--between, transparent 15%), transparent 16%),
+    linear-gradient(to top, var(--below) 1%, transparent 24%);
+}
+/* Panj */
+.hive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56vw;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(4rem, 12vh, 9rem) 0 clamp(4rem, 12vh, 9rem) var(--edge);
+  background: var(--grass);
+}
+.hive img { width: 100%; height: auto; border-radius: 24% 0 0 24% / 50% 0 0 50%; }
+.memory { max-width: 34rem; }
+.spoken {
+  font: 400 clamp(1.75rem, 2.6vw, 2.4rem)/1.2 "Caprasimo", Georgia, serif;
+  margin-bottom: 1.6rem;
+}
+.spoken span { display: block; text-wrap: balance; }
+.spoken span + span { margin-top: .4rem; color: var(--sun); }
+
 /* Mrak */
 .night {
   display: grid;
@@ -118,6 +163,7 @@ h1 {
   font-size: clamp(1.75rem, 2.6vw, 2.4rem);
   line-height: 1.1;
 }
+.story h2:first-child { margin-top: 0; }
 .story h2 + p { margin-top: .5rem; }
 
 /* Naslednje jutro */
@@ -153,7 +199,9 @@ footer {
 footer p + p { margin-top: .4rem; }
 
 @media (max-width: 900px) {
-  .night { grid-template-columns: minmax(0, 1fr); padding-top: 0; padding-right: 0; }
+  .hive { grid-template-columns: minmax(0, 1fr); }
+  .memory { padding-right: var(--edge); }
+  .night { grid-template-columns: minmax(0, 1fr); padding-top: 3rem; padding-right: 0; }
   .portrait { border-radius: 0 0 50% 0; }
   .story { padding: 0 var(--edge); }
   .dawn { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
@@ -165,6 +213,9 @@ footer p + p { margin-top: .4rem; }
   .scene { height: 72%; }
   .scene, .scene img { inset: 0 0 auto; }
   .scene img { height: 100%; object-position: 30% 50%; }
+  .frame { height: 125vw; }
+  .frame img { object-position: 32% 50%; }
+  .sunset .frame img { object-position: 44% 50%; }
   .title { grid-template-columns: 1fr; }
   .what { margin-top: .35rem; }
   h1 { font-size: clamp(3.75rem, 21vw, 7rem); }
